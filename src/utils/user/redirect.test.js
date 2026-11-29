@@ -1,3 +1,4 @@
+/* eslint-disable no-script-url -- these tests deliberately pass javascript: URLs to verify they are rejected */
 import redirect from './redirect';
 
 describe('redirect', () => {
@@ -47,6 +48,44 @@ describe('redirect', () => {
   describe('REDIRECT_URI_KEY', () => {
     it('has correct key value', () => {
       expect(redirect.REDIRECT_URI_KEY).toBe('redirect_uri');
+    });
+  });
+  describe('safeRedirectURL', () => {
+    it.each([
+      ['/offering/123?tab=1#x', '/offering/123?tab=1#x'],
+      ['http://localhost:3000/video?id=5', '/video?id=5'],
+      ['  /search  ', '/search'],
+    ])('keeps same-origin target %p', (input, expected) => {
+      expect(redirect.safeRedirectURL(input)).toBe(expected);
+    });
+
+    it.each([
+      'https://evil.example/phish',
+      '//evil.example/phish',
+      '/\\evil.example',
+      '\\\\evil.example',
+      'javascript:alert(1)',
+      ' JaVaScRiPt:alert(1)',
+      'java\tscript:alert(1)',
+      'data:text/html,<script>alert(1)</script>',
+      'http://localhost:3001/',
+      '',
+      undefined,
+      null,
+      42,
+    ])('rejects unsafe target %p', (input) => {
+      expect(redirect.safeRedirectURL(input)).toBe('/');
+    });
+
+    it('uses the provided fallback', () => {
+      expect(redirect.safeRedirectURL('https://evil.example', '/home')).toBe('/home');
+    });
+
+    it('still works when window.location has no origin', () => {
+      window.location = '';
+      expect(redirect.safeRedirectURL('/custom')).toBe('/custom');
+      expect(redirect.safeRedirectURL('https://evil.example')).toBe('/');
+      expect(redirect.safeRedirectURL('javascript:alert(1)')).toBe('/');
     });
   });
 });

@@ -14,6 +14,7 @@ import { uurl } from '../use-url';
 
 import { Auth0 } from './Auth0';
 import { CILogon } from './CILogon';
+import redirectUtil from './redirect';
 import { accountStorage } from './storage';
 
 import {
@@ -132,7 +133,7 @@ export class User {
     this.saveUserInfo(data, {}, AUTH_TEST);
 
     this.execCloseAfterSignIn();
-    window.location = redirectURL;
+    window.location = redirectUtil.safeRedirectURL(redirectURL);
   }
 
   reSignIn() {
@@ -220,7 +221,7 @@ export class User {
       }
     }
 
-    window.location = redirectURL;
+    window.location = redirectUtil.safeRedirectURL(redirectURL);
   }
 
   /**

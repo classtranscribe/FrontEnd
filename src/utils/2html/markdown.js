@@ -1,3 +1,4 @@
+import DOMPurify from 'dompurify';
 import showdown from 'showdown';
 import showdownKatex from 'showdown-katex';
 
@@ -75,13 +76,15 @@ function escapeHashSymbols(markdownData) {
 }
 
 /**
- * Parse markdown input to html
+ * Parse markdown input to sanitized html.
+ * showdown passes raw HTML through and has known XSS issues (no patched release),
+ * so the output is always run through DOMPurify before being returned.
  * @param {String} markdownData raw markdown text
- * @returns {String} parsed raw html
+ * @returns {String} parsed, sanitized html
  */
 export function markdown2Html(markdownData) {
   const md = getMDConverter();
   // Escape hash symbols before markdown conversion
   const escapedMarkdown = escapeHashSymbols(markdownData);
-  return md.makeHtml(escapedMarkdown);
+  return DOMPurify.sanitize(md.makeHtml(escapedMarkdown));
 }

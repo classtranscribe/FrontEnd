@@ -4,6 +4,7 @@ import { CTFragment, CTBrand, CTText, CTList } from 'layout';
 import { useLoaded } from 'hooks';
 import './index.scss';
 import { useLocation } from 'react-router-dom';
+import redirectUtil from 'utils/user/redirect';
 
 export default function SignIn() {
   const { search } = useLocation();
@@ -29,7 +30,7 @@ export default function SignIn() {
         closeAfterSignedIn: aspopup === 'true',
       });
     } else {
-      window.location = redirect;
+      window.location = redirectUtil.safeRedirectURL(redirect);
     }
   };
 
