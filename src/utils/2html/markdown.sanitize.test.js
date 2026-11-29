@@ -1,3 +1,4 @@
+import katex from 'katex';
 import { markdown2Html } from './markdown';
 
 // showdown-katex cannot run in jsdom (see markdown.test.js); replace it with a no-op extension.
@@ -27,5 +28,23 @@ describe('markdown2Html sanitization', () => {
   it('strips javascript: links', () => {
     const out = markdown2Html('[click](javascript:alert(1)) <a href="javascript:alert(1)">x</a>');
     expect(out).not.toMatch(/javascript:/i);
+  });
+
+  it('keeps the custom <latex> tag used by the PDF/LaTeX export builders', () => {
+    const out = markdown2Html('Area is <latex>\\frac{a}{b}</latex> units');
+    expect(out).toContain('<latex>\\frac{a}{b}</latex>');
+  });
+
+  it('keeps KaTeX HTML and MathML output, including the TeX annotation', () => {
+    const rendered = katex.renderToString('x^2', { throwOnError: false });
+    const out = markdown2Html(rendered);
+    expect(out).toContain('class="katex"');
+    expect(out).toContain('<semantics>');
+    expect(out).toMatch(/<annotation encoding="application\/x-tex">x\^2<\/annotation>/);
+  });
+
+  it('removes forms', () => {
+    const out = markdown2Html('<form action="https://evil.example"><input type="password"></form>');
+    expect(out).not.toMatch(/<form/i);
   });
 });

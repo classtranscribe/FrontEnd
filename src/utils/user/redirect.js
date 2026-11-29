@@ -39,6 +39,11 @@ export default {
     if (parsed.origin !== origin || (parsed.protocol !== 'http:' && parsed.protocol !== 'https:')) {
       return fallback;
     }
+    // A same-origin URL can still have a pathname starting with '//' (e.g. '/..//evil.com' or
+    // 'https://this-site//evil.com'); returned as a relative URL that would be protocol-relative.
+    if (parsed.pathname.startsWith('//')) {
+      return fallback;
+    }
     return `${parsed.pathname}${parsed.search}${parsed.hash}`;
   },
 };

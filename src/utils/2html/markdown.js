@@ -2,6 +2,16 @@ import DOMPurify from 'dompurify';
 import showdown from 'showdown';
 import showdownKatex from 'showdown-katex';
 
+// DOMPurify options for markdown output:
+// - `latex`: inert custom tag the PDF/LaTeX export builders wrap $$...$$ math in before conversion.
+// - `semantics`/`annotation`: KaTeX MathML wrappers that keep the TeX source for screen readers/epub.
+// - `form`: never legitimate in lecture content; forbid to avoid credential-phishing forms.
+const SANITIZE_OPTIONS = {
+  ADD_TAGS: ['latex', 'semantics', 'annotation'],
+  ADD_ATTR: ['encoding'],
+  FORBID_TAGS: ['form'],
+};
+
 function getMDConverter() {
   return new showdown.Converter({
     tables: true,
@@ -86,5 +96,5 @@ export function markdown2Html(markdownData) {
   const md = getMDConverter();
   // Escape hash symbols before markdown conversion
   const escapedMarkdown = escapeHashSymbols(markdownData);
-  return DOMPurify.sanitize(md.makeHtml(escapedMarkdown));
+  return DOMPurify.sanitize(md.makeHtml(escapedMarkdown), SANITIZE_OPTIONS);
 }

@@ -168,11 +168,11 @@ export class User {
   }
 
   ciLogonSignOut(returnTo) {
-    window.location = returnTo;
+    window.location = redirectUtil.safeRedirectURL(returnTo);
   }
 
   testSignOut(returnTo) {
-    window.location = returnTo;
+    window.location = redirectUtil.safeRedirectURL(returnTo);
   }
 
   // ---------------------------------------------------------------------------
