@@ -1,5 +1,6 @@
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import { CTFragment } from 'layout';
+import { v4 as uuidv4 } from 'uuid';
 import Typography from '@material-ui/core/Typography';
 import Box from '@material-ui/core/Box';
 import TextField from '@material-ui/core/TextField';
@@ -7,9 +8,9 @@ import Cancel from '@material-ui/icons/Cancel';
 import ChapterNewContent from './ChapterNewContent';
 import { ChapterImage, ChapterText } from '../../../components';
 
-let Tags = ({data, handleDelete}) => {
+let Tags = ({ data, handleDelete }) => {
   const boxstyle = {
-    backgroundColor: '#D3D3D3', 
+    backgroundColor: '#D3D3D3',
     overflow: 'scroll',
     padding: '0.25rem 0.25rem 0.25rem 0.5rem',
     margin: '0.25rem 1rem 0.25rem 0',
@@ -24,7 +25,7 @@ let Tags = ({data, handleDelete}) => {
   }
 
   return (
-    <Box style={boxstyle}>
+    <Box style={boxstyle} data-testid="tag">
       <Typography style={tagstyle}>{data}</Typography>
       <Cancel
         style={tagstyle}
@@ -47,11 +48,11 @@ const ChapterContent = ({
   onTextChange,
   onImageChange,
   onInsert,
-}) =>{
+}) => {
   const isTextContent = typeof content === 'string';
   const [tags, SetTags] = useState(() => !condition ? [] : condition);
   const Ref = useRef();
-  const handleOnSubmit = (e) => { 
+  const handleOnSubmit = (e) => {
     e.preventDefault();
     SetTags([...tags, Ref.current.value]);
     dispatch({
@@ -70,13 +71,13 @@ const ChapterContent = ({
       }
     });
   };
-  
+
   return (
     <CTFragment>
       <ChapterNewContent onInsert={onInsert} />
       {
         isTextContent ? (
-          <ChapterText 
+          <ChapterText
             id={id}
             text={content}
             onSaveText={onTextChange}
@@ -91,7 +92,7 @@ const ChapterContent = ({
           />
         )
       }
-      <form onSubmit={handleOnSubmit}> 
+      <form onSubmit={handleOnSubmit}>
         <TextField
           inputRef={Ref}
           fullWidth
@@ -100,15 +101,18 @@ const ChapterContent = ({
           sx={{ margin: "1rem 0" }}
           margin='none'
           placeholder={tags.length < 5 ? "Enter tags" : ""} // tagging specific parts of the book ie. solutions
-        />  
+        />
         <CTFragment alignItCenter>
-          {tags.map((data) => (
-            <Tags data={data} handleDelete={handleDelete} key={data} />
-            ))}
+          {tags.map((data) => {
+            const uuid = uuidv4();
+            return (
+              <Tags data={data} handleDelete={handleDelete} key={`tag-${id}-${uuid}`} />
+            )
+          })}
         </CTFragment>
-            
-          
-       
+
+
+
       </form>
 
     </CTFragment>

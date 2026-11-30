@@ -1,6 +1,8 @@
-const registerHighlightLanguages = () => {
-  require('prismjs/components/prism-jsx.min');
-  require('prismjs/components/prism-python.min');
-};
+import 'prismjs';
+import 'prismjs/components/prism-javascript';
+import 'prismjs/components/prism-jsx';
+import 'prismjs/components/prism-python';
+
+const registerHighlightLanguages = () => {};
 
 export default registerHighlightLanguages;

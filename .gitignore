@@ -1,5 +1,8 @@
 .DS_Store
 
+DEVNOTES
+.claude
+
 # Env
 config.js
 
@@ -70,9 +73,13 @@ deployment.sh
 # next.js build output
 .next
 
+# vite build output
+dist/
+
 # IDE files
 .idea/*
 
 # We use yarn.lock not package-lock.json
 package-lock.json
 .vscode/launch.json
+TEST_PLAN.md

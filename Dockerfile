@@ -1,15 +1,19 @@
 # ----------------------------------------------------------------------
 # COMPILE REACT APP
 # ----------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM node:16 AS frontend
+FROM --platform=$BUILDPLATFORM node:24 AS frontend
 WORKDIR /frontend
 
-COPY package.json yarn.lock  getDefaultConfig.js changeBackend.js /frontend/
+COPY scripts scripts/
+COPY config config/
+
+COPY package.json yarn.lock jsconfig.json getDefaultConfig.js changeBackend.js /frontend/
 RUN yarn && yarn install
 
-COPY jsconfig.json .
+# COPY jsconfig.json .
 COPY public/ public/
 COPY src/ src/
+COPY index.html vite.config.js /frontend/
 
 RUN yarn build
 
@@ -17,12 +21,13 @@ RUN yarn build
 # FINAL IMAGE
 # ----------------------------------------------------------------------
 FROM nginx:alpine
+RUN apk upgrade --no-cache
 
 ARG BRANCH="unknown"
 ARG BUILDNUMBER="local"
 ARG GITSHA1="unknown"
 
-COPY --from=frontend /frontend/build /build/
+COPY --from=frontend /frontend/dist /build/
 COPY config.template /config.template
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
