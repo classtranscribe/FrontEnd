@@ -50,7 +50,7 @@
     "camelcase": "^6.1.0",
     "commander": "^7.1.0",
     "dentist": "^1.0.3",
-    "dompurify": "^3.3.1",
+    "dompurify": "^3.5.0",
     "dotenv": "8.2.0",
     "dotenv-expand": "5.1.0",
     "fs-extra": "^9.0.1",
@@ -107,7 +107,7 @@
     "semver": "^7.5.2",
     "showdown": "^1.9.1",
     "showdown-katex": "^0.8.0",
-    "uuid": "^9.0.0",
+    "uuid": "^11.1.1",
     "winston": "^3.3.3"
   },
   "devDependencies": {
