@@ -70,7 +70,7 @@
     "lodash": "^4.18.1",
     "mk-guide": "^1.10.5",
     "moment": "^2.31.0",
-    "papaparse": "^5.2.0",
+    "papaparse": "^5.7.1",
     "path-to-regexp": "^1.8.0",
     "pico-ui": "^0.0.13",
     "popper.js": "^1.16.1",
