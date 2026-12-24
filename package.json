@@ -45,7 +45,7 @@
     "@typescript-eslint/parser": "^4.5.0",
     "auth0-js": "^10.3.0",
     "autosize": "^4.0.2",
-    "axios": "^1.21.0",
+    "axios": "^1.22.0",
     "bootstrap": "4.6.2",
     "camelcase": "^6.1.0",
     "commander": "^7.1.0",
